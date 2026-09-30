@@ -1,208 +1,1115 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>🌸 Merah Attily - Portfolio</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Merah Attily | Software Engineering Student</title>
+
+    <meta name="description"
+          content="Merah Attily — Software Engineering student at Princess Sumaya University for Technology.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
     <style>
+
+        /* =========================
+           RESET
+        ========================= */
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: 'Segoe UI', 'Quicksand', system-ui, sans-serif;
-            background: linear-gradient(135deg, #fce4ec, #f3e5f5, #e8eaf6);
-            min-height: 100vh;
+            font-family: "DM Sans", sans-serif;
+            background: #08090b;
+            color: #f4f4f5;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* =========================
+           BACKGROUND
+        ========================= */
+
+        body::before {
+            content: "";
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            top: -250px;
+            right: -200px;
+
+            background: radial-gradient(
+                circle,
+                rgba(255,255,255,0.07),
+                transparent 65%
+            );
+
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            bottom: -250px;
+            left: -200px;
+
+            background: radial-gradient(
+                circle,
+                rgba(255,255,255,0.045),
+                transparent 65%
+            );
+
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+
             display: flex;
-            justify-content: center;
+            justify-content: space-between;
             align-items: center;
-            padding: 20px;
+
+            padding: 22px 7%;
+
+            background: rgba(8, 9, 11, 0.72);
+            backdrop-filter: blur(18px);
+
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+
+            z-index: 1000;
         }
 
-        .card {
-            max-width: 550px;
-            background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(20px);
-            border-radius: 48px;
-            padding: 40px 32px;
-            box-shadow: 0 20px 60px rgba(233, 30, 99, 0.15);
-            text-align: center;
-            border: 2px solid rgba(255, 255, 255, 0.5);
-            transition: 0.3s;
-        }
-
-        .card:hover {
-            transform: scale(1.01);
-            box-shadow: 0 25px 70px rgba(233, 30, 99, 0.2);
-        }
-
-        .avatar {
-            font-size: 80px;
-            background: #f8bbd0;
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 20px;
-            box-shadow: 0 8px 25px rgba(233, 30, 99, 0.2);
-            border: 4px solid white;
-        }
-
-        h1 {
-            font-size: 26px;
-            color: #4a148c;
+        .logo {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 20px;
             font-weight: 700;
             letter-spacing: -0.5px;
-            line-height: 1.3;
         }
 
-        .subtitle {
-            font-size: 16px;
-            color: #7b1fa2;
-            background: rgba(255, 255, 255, 0.6);
-            display: inline-block;
-            padding: 6px 20px;
-            border-radius: 40px;
-            margin: 8px 0 16px;
-            font-weight: 600;
+        .logo span {
+            color: #888;
         }
 
-        .bio {
-            color: #4a148c;
-            font-size: 15px;
-            line-height: 1.6;
-            margin: 16px 0 24px;
-            padding: 0 8px;
+        nav ul {
+            display: flex;
+            gap: 32px;
+            list-style: none;
         }
 
-        .skills-section {
-            margin: 20px 0 28px;
+        nav ul a {
+            color: #9b9b9f;
+            font-size: 14px;
+            transition: 0.25s;
         }
 
-        .skill-group {
-            margin-bottom: 14px;
+        nav ul a:hover {
+            color: white;
         }
 
-        .skill-label {
+        /* =========================
+           GENERAL
+        ========================= */
+
+        section {
+            width: 86%;
+            max-width: 1150px;
+            margin: auto;
+            padding: 110px 0;
+        }
+
+        .section-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #777;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: clamp(32px, 5vw, 52px);
+            letter-spacing: -2px;
+            margin-bottom: 45px;
+        }
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+            min-height: 100vh;
+
+            display: flex;
+            align-items: center;
+
+            padding-top: 130px;
+        }
+
+        .hero-content {
+            max-width: 850px;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+
+            padding: 8px 14px;
+
+            border: 1px solid rgba(255,255,255,0.09);
+            border-radius: 100px;
+
+            color: #aaa;
             font-size: 13px;
-            font-weight: 700;
-            color: #7b1fa2;
-            margin-bottom: 8px;
-            letter-spacing: 0.5px;
-            opacity: 0.8;
+
+            background: rgba(255,255,255,0.025);
+
+            margin-bottom: 28px;
         }
 
-        .skills {
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            background: #8cffb0;
+            border-radius: 50%;
+
+            box-shadow: 0 0 12px rgba(140,255,176,0.7);
+        }
+
+        .hero h1 {
+            font-family: "Space Grotesk", sans-serif;
+
+            font-size: clamp(58px, 9vw, 110px);
+            line-height: 0.95;
+
+            letter-spacing: -6px;
+
+            margin-bottom: 30px;
+        }
+
+        .hero h1 span {
+            color: #777;
+        }
+
+        .hero-description {
+            max-width: 650px;
+
+            font-size: 18px;
+            color: #999;
+
+            margin-bottom: 38px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            padding: 13px 20px;
+
+            border-radius: 8px;
+
+            font-size: 14px;
+            font-weight: 600;
+
+            transition: 0.25s;
+        }
+
+        .button-primary {
+            background: #f4f4f5;
+            color: #08090b;
+        }
+
+        .button-primary:hover {
+            transform: translateY(-2px);
+            background: white;
+        }
+
+        .button-secondary {
+            border: 1px solid rgba(255,255,255,0.12);
+            color: #ccc;
+        }
+
+        .button-secondary:hover {
+            background: rgba(255,255,255,0.06);
+            border-color: rgba(255,255,255,0.25);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 35px;
+
+            color: #555;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        /* =========================
+           ABOUT
+        ========================= */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 70px;
+        }
+
+        .about-text {
+            color: #999;
+            font-size: 17px;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+        }
+
+        .education-card {
+            padding: 30px;
+
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 14px;
+
+            background: rgba(255,255,255,0.025);
+        }
+
+        .education-card h3 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 21px;
+            margin-bottom: 7px;
+        }
+
+        .education-card p {
+            color: #888;
+            font-size: 14px;
+        }
+
+        .education-year {
+            display: inline-block;
+
+            margin-top: 25px;
+
+            font-size: 12px;
+            color: #777;
+
+            padding: 6px 10px;
+
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 6px;
+        }
+
+        /* =========================
+           SKILLS
+        ========================= */
+
+        .skills-container {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
-            justify-content: center;
+            gap: 10px;
         }
 
-        .skills span {
-            background: white;
-            padding: 6px 18px;
-            border-radius: 40px;
-            font-size: 13px;
-            font-weight: 600;
-            color: #6a1b9a;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-            border: 1px solid rgba(233, 30, 99, 0.15);
-            transition: 0.2s;
+        .skill {
+            padding: 10px 15px;
+
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 7px;
+
+            color: #aaa;
+            font-size: 14px;
+
+            background: rgba(255,255,255,0.02);
+
+            transition: 0.25s;
         }
 
-        .skills span:hover {
-            background: #fce4ec;
+        .skill:hover {
+            color: white;
+            border-color: rgba(255,255,255,0.2);
             transform: translateY(-2px);
         }
 
-        .links {
-            display: flex;
-            gap: 14px;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-top: 8px;
+        /* =========================
+           PROJECTS
+        ========================= */
+
+        .projects-grid {
+            display: grid;
+
+            grid-template-columns: repeat(2, 1fr);
+
+            gap: 20px;
         }
 
-        .links a {
-            text-decoration: none;
-            background: white;
-            padding: 10px 24px;
-            border-radius: 40px;
-            font-weight: 600;
+        .project-card {
+            position: relative;
+
+            padding: 30px;
+
+            min-height: 270px;
+
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 14px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(255,255,255,0.045),
+                    rgba(255,255,255,0.015)
+                );
+
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255,255,255,0.18);
+        }
+
+        .project-number {
+            color: #555;
+            font-size: 12px;
+            margin-bottom: 45px;
+        }
+
+        .project-card h3 {
+            font-family: "Space Grotesk", sans-serif;
+
+            font-size: 25px;
+            letter-spacing: -0.7px;
+
+            margin-bottom: 12px;
+        }
+
+        .project-card p {
+            color: #888;
             font-size: 14px;
-            color: #6a1b9a;
-            box-shadow: 0 4px 14px rgba(233, 30, 99, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.6);
-            transition: 0.2s;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
+            max-width: 480px;
         }
 
-        .links a:hover {
-            background: #fce4ec;
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(233, 30, 99, 0.2);
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+
+            margin-top: 22px;
         }
 
-        .footer {
-            margin-top: 28px;
+        .project-tags span {
+            font-size: 11px;
+            color: #777;
+
+            padding: 5px 8px;
+
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 5px;
+        }
+
+        .project-link {
+            position: absolute;
+
+            right: 25px;
+            top: 25px;
+
+            width: 35px;
+            height: 35px;
+
+            display: grid;
+            place-items: center;
+
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 50%;
+
+            color: #999;
+
+            transition: 0.25s;
+        }
+
+        .project-link:hover {
+            color: white;
+            background: rgba(255,255,255,0.08);
+        }
+
+        /* =========================
+           EXPERIENCE
+        ========================= */
+
+        .experience-item {
+            display: grid;
+
+            grid-template-columns: 180px 1fr;
+
+            gap: 50px;
+
+            padding: 30px 0;
+
+            border-top: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .experience-date {
+            color: #666;
             font-size: 13px;
-            color: #9c27b0;
-            opacity: 0.7;
         }
 
-        .footer span {
-            display: inline-block;
-            animation: wave 2s infinite;
+        .experience-content h3 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 22px;
+            margin-bottom: 5px;
         }
 
-        @keyframes wave {
-            0%, 100% { transform: rotate(0deg); }
-            50% { transform: rotate(12deg); }
+        .experience-company {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 15px;
         }
+
+        .experience-content p {
+            color: #888;
+            max-width: 700px;
+            font-size: 14px;
+        }
+
+        /* =========================
+           CONTACT
+        ========================= */
+
+        .contact {
+            text-align: center;
+            padding: 150px 0;
+        }
+
+        .contact h2 {
+            font-family: "Space Grotesk", sans-serif;
+
+            font-size: clamp(42px, 7vw, 75px);
+
+            letter-spacing: -4px;
+
+            margin-bottom: 20px;
+        }
+
+        .contact p {
+            color: #777;
+            margin-bottom: 35px;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            width: 86%;
+            max-width: 1150px;
+
+            margin: auto;
+
+            padding: 25px 0 35px;
+
+            border-top: 1px solid rgba(255,255,255,0.06);
+
+            display: flex;
+            justify-content: space-between;
+
+            color: #555;
+            font-size: 12px;
+        }
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 750px) {
+
+            nav {
+                padding: 18px 6%;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            section {
+                width: 88%;
+                padding: 80px 0;
+            }
+
+            .hero {
+                min-height: 90vh;
+            }
+
+            .hero h1 {
+                font-size: 65px;
+                letter-spacing: -4px;
+            }
+
+            .hero-description {
+                font-size: 16px;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .experience-item {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .contact h2 {
+                font-size: 48px;
+            }
+
+            footer {
+                width: 88%;
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+
     </style>
 </head>
+
+
 <body>
-    <div class="card">
-        <div class="avatar">🌸</div>
-        <h1>Hi, I'm Merah Attily</h1>
-        <div class="subtitle">✨ learning · exploring · growing ✨</div>
-        <p class="bio">
-            Third-year Software Engineering student @PSUT with a curious mind and a love for learning. 
-            Always exploring new technologies and growing one line of code at a time.
+
+<!-- =========================
+     NAVIGATION
+========================= -->
+
+<nav>
+
+    <a href="#" class="logo">
+        merah<span>.</span>
+    </a>
+
+    <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+</nav>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="status">
+            <span class="status-dot"></span>
+            Software Engineering Student
+        </div>
+
+        <h1>
+            Merah<br>
+            <span>Attily.</span>
+        </h1>
+
+        <p class="hero-description">
+            Software Engineering student at Princess Sumaya University
+            for Technology, interested in building reliable, creative,
+            and meaningful digital experiences.
         </p>
 
-        <div class="skills-section">
-            <div class="skill-group">
-                <div class="skill-label">🎨 Frontend</div>
-                <div class="skills">
-                    <span>⚛️ React</span>
-                    <span>🟨 JavaScript</span>
-                    <span>🌐 HTML</span>
-                    <span>🎨 CSS</span>
-                </div>
-            </div>
-            <div class="skill-group">
-                <div class="skill-label">⚙️ Backend</div>
-                <div class="skills">
-                    <span>☕ Java</span>
-                    <span>🟦 C</span>
-                    <span>🟪 C++</span>
-                    <span>🐘 PHP</span>
-                    <span>🗄️ SQL</span>
-                    <span>🔗 APIs</span>
-                </div>
-            </div>
+        <div class="hero-buttons">
+
+            <a href="#projects" class="button button-primary">
+                View my work →
+            </a>
+
+            <!-- CHANGE THIS TO YOUR ACTUAL LINKEDIN -->
+            <a
+                href="https://www.linkedin.com/in/merah-attily-44b7a2352/"
+                target="_blank"
+                class="button button-secondary"
+            >
+                LinkedIn ↗
+            </a>
+
+            <!-- CHANGE THIS TO YOUR GITHUB -->
+            <a
+                href="https://github.com/https://merah-attily.github.io/more.merah/"
+                target="_blank"
+                class="button button-secondary"
+            >
+                GitHub ↗
+            </a>
+
         </div>
-        <div class="footer">
-            <span>🧁</span> made with love <span>🧁</span>
-        </div>
+
     </div>
+
+    <div class="scroll-indicator">
+        SCROLL TO EXPLORE ↓
+    </div>
+
+</section>
+
+
+<!-- =========================
+     ABOUT
+========================= -->
+
+<section id="about">
+
+    <div class="section-label">
+        01 — About
+    </div>
+
+    <h2 class="section-title">
+        A little about me.
+    </h2>
+
+    <div class="about-grid">
+
+        <div class="about-text">
+
+            <p>
+                I'm Merah, a Software Engineering student at
+                Princess Sumaya University for Technology (PSUT).
+            </p>
+
+            <p>
+                I'm interested in software development, problem solving,
+                and creating digital products that are both functional
+                and thoughtfully designed.
+            </p>
+
+            <p>
+                I'm continuously learning through university projects,
+                personal projects, technical challenges, and hands-on
+                experience.
+            </p>
+
+        </div>
+
+
+        <div class="education-card">
+
+            <h3>
+                Princess Sumaya University
+                for Technology
+            </h3>
+
+            <p>
+                Bachelor of Software Engineering
+            </p>
+
+            <span class="education-year">
+                2024 — Present
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     SKILLS
+========================= -->
+
+<section id="skills">
+
+    <div class="section-label">
+        02 — Skills
+    </div>
+
+    <h2 class="section-title">
+        Things I work with.
+    </h2>
+
+    <div class="skills-container">
+
+        <span class="skill">C++</span>
+        <span class="skill">C</span>
+        <span class="skill">Java</span>
+        <span class="skill">JavaScript</span>
+        <span class="skill">React</span>
+        <span class="skill">HTML</span>
+        <span class="skill">CSS</span>
+        <span class="skill">PHP</span>
+        <span class="skill">SQL</span>
+        <span class="skill">MySQL</span>
+        <span class="skill">Object-Oriented Programming</span>
+        <span class="skill">Data Structures</span>
+        <span class="skill">Problem Solving</span>
+        <span class="skill">Git</span>
+        <span class="skill">GitHub</span>
+        <span class="skill">REST APIs</span>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     PROJECTS
+========================= -->
+
+<section id="projects">
+
+    <div class="section-label">
+        03 — Projects
+    </div>
+
+    <h2 class="section-title">
+        Things I've built.
+    </h2>
+
+
+    <div class="projects-grid">
+
+
+        <!-- PROJECT 01 -->
+
+        <div class="project-card">
+
+            <div class="project-number">
+                01 / PROJECT
+            </div>
+
+            <!-- CHANGE LINK -->
+            <a
+                href="https://github.com/YOURUSERNAME/smart-plant-irrigation"
+                target="_blank"
+                class="project-link"
+            >
+                ↗
+            </a>
+
+            <h3>
+                Smart Plant Irrigation System
+            </h3>
+
+            <p>
+                An automated irrigation system designed to monitor
+                plant conditions and provide water when needed,
+                combining software logic with hardware components.
+            </p>
+
+            <div class="project-tags">
+                <span>C++</span>
+                <span>Arduino</span>
+                <span>IoT</span>
+                <span>Automation</span>
+            </div>
+
+        </div>
+
+
+        <!-- PROJECT 02 -->
+
+        <div class="project-card">
+
+            <div class="project-number">
+                02 / PROJECT
+            </div>
+
+            <!-- CHANGE LINK -->
+            <a
+                href="https://github.com/YOURUSERNAME/travel-website"
+                target="_blank"
+                class="project-link"
+            >
+                ↗
+            </a>
+
+            <h3>
+                Travel Website
+            </h3>
+
+            <p>
+                A dynamic travel website focused on exploring
+                destinations and presenting travel information
+                through a responsive web interface.
+            </p>
+
+            <div class="project-tags">
+                <span>React</span>
+                <span>API</span>
+                <span>JavaScript</span>
+                <span>SQL</span>
+                <span>Regex</span>
+                <span>Database</span>
+            </div>
+
+        </div>
+
+
+        <!--
+        ================================================
+        ADD MORE PROJECTS HERE
+        ================================================
+
+        Copy this entire project-card and change
+        the title, description, tags and GitHub link.
+
+        -->
+
+        <div class="project-card">
+
+            <div class="project-number">
+                03 / PROJECT
+            </div>
+
+            <a
+                href="https://github.com/YOURUSERNAME"
+                target="_blank"
+                class="project-link"
+            >
+                ↗
+            </a>
+
+            <h3>
+                Your Next Project
+            </h3>
+
+            <p>
+                Add your next project description here.
+                Explain briefly what you built and what
+                problem it solves.
+            </p>
+
+            <div class="project-tags">
+                <span>Technology</span>
+                <span>Technology</span>
+                <span>Technology</span>
+            </div>
+
+        </div>
+
+
+        <!-- PROJECT 04 -->
+
+        <div class="project-card">
+
+            <div class="project-number">
+                04 / PROJECT
+            </div>
+
+            <a
+                href="https://github.com/YOURUSERNAME"
+                target="_blank"
+                class="project-link"
+            >
+                ↗
+            </a>
+
+            <h3>
+                More coming soon.
+            </h3>
+
+            <p>
+                Currently learning, building, and experimenting
+                with new ideas.
+            </p>
+
+            <div class="project-tags">
+                <span>Learning</span>
+                <span>Building</span>
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     EXPERIENCE
+========================= -->
+
+<section id="experience">
+
+    <div class="section-label">
+        04 — Experience
+    </div>
+
+    <h2 class="section-title">
+        Where I've worked.
+    </h2>
+
+
+    <div class="experience-item">
+
+        <div class="experience-date">
+            Jul 2025 — Sep 2025
+        </div>
+
+        <div class="experience-content">
+
+            <h3>
+                Project & Digitalization Intern
+            </h3>
+
+            <div class="experience-company">
+                Embassy of Canada in Jordan
+            </div>
+
+            <p>
+                Contributed to a digitalization project by helping
+                transition physical archives into structured digital
+                systems, organizing information and coordinating
+                with different parties involved in the project.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="experience-item">
+
+        <div class="experience-date">
+            2026 — Present
+        </div>
+
+        <div class="experience-content">
+
+            <h3>
+                Head of Social Media & Advertisement
+            </h3>
+
+            <div class="experience-company">
+                IEEE Student Branch — PSUT
+            </div>
+
+            <p>
+                Leading social media and advertising efforts,
+                developing creative content, promoting activities,
+                and helping build the branch's digital presence.
+            </p>
+
+        </div>
+
+    </div>
+
+
+</section>
+
+
+<!-- =========================
+     CONTACT
+========================= -->
+
+<section id="contact" class="contact">
+
+    <div class="section-label">
+        05 — Contact
+    </div>
+
+    <h2>
+        Let's build<br>
+        something.
+    </h2>
+
+    <p>
+        Interested in collaborating, working together,
+        or just saying hello?
+    </p>
+
+    <div class="contact-links">
+
+        <!-- CHANGE EMAIL -->
+        <a
+            href="mailto:YOUR_EMAIL@example.com"
+            class="button button-primary"
+        >
+            Email me
+        </a>
+
+        <a
+            href="https://www.linkedin.com/in/merah-attily-44b7a2352/"
+            target="_blank"
+            class="button button-secondary"
+        >
+            LinkedIn ↗
+        </a>
+
+        <a
+            href="https://github.com/YOURUSERNAME"
+            target="_blank"
+            class="button button-secondary"
+        >
+            GitHub ↗
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <span>
+        © 2026 Merah Attily
+    </span>
+
+    <span>
+        Software Engineering · PSUT
+    </span>
+
+</footer>
+
+
 </body>
 </html>
