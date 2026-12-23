@@ -1,0 +1,148 @@
+/*Merah(20240497) - Layan(20240171) - Lana(20240136)*/
+/*style sheet for discvover*/
+*{
+    margin:0;
+    padding:0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f6f2ee;
+}
+
+/* HEADER */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background: #e8e0db; /* header color only */
+    position: sticky;
+    top: 0px;
+}
+
+/* LOGO */
+.logo {
+    display: flex;
+    align-items: center;
+    background: #f2b6c1;
+    padding: 8px 12px;
+    border-radius: 10px;
+}
+.icon {
+    width: 35px;
+    height: 35px;
+    margin-right: 10px;
+}
+.ltext h2 {
+    margin: 0;
+    font-size: 15px;
+}
+.ltext span {
+    font-size: 11px;
+    color: #5a1f33;
+}
+
+/* NAVIGATION */
+.menu {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+}
+.menu a {
+    text-decoration: none;
+    color: #A8516E;
+    font-size: 14px;
+    transition: 0.3s;
+}
+.menu a:hover {
+    color: #7a354d;
+}
+.menu a.active {
+    color: #5a1f33;
+    font-weight: bold;
+}
+h1{
+    color: #5a1f33;
+    text-align: center;
+    margin-top: 20px;
+}
+p{
+    color: #7a354d;
+    text-align: center;
+}
+/* Weather Section */
+.weatherAPI, .animeAPI, .timeAPI, .currencyAPI{
+    max-width: 400px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: #f8f8f8;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    text-align: center;
+}
+.weatherAPI h2, .weatherAPI p, .animeAPI h2, .animeAPI p, .currencyAPI h2, .currencyAPI p, .timeAPI h2, .timeAPI p{
+    margin-bottom: 15px;
+    color: #333;
+}
+button {
+    padding: 10px 18px;
+    border: none;
+    background: #6c2e43;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-bottom: 15px;
+    transition: 0.2s;
+}
+button:hover {
+    background: #8a3b57;
+}
+#weather_result, #quoteResult, #currencyResult,#timeResult{
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #333;
+}
+/* FOOTER */
+footer{
+    background-color: pink;
+    color: #5a1f33;
+    text-align: center;
+    padding: 15px;
+    margin-top: 20px;
+}
+.footer a{
+    color: #A8516E;
+    text-decoration: none;
+    margin: 0 10px;
+}
+/*media*/
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+
+    .menu {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .weatherAPI, .animeAPI, .timeAPI, .currencyAPI {
+        width: 90%;
+    }
+}
+@media (max-width: 900px) {
+    .weatherAPI, .animeAPI, .timeAPI, .currencyAPI {
+        width: 90%;
+    }
+}

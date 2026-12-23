@@ -1,0 +1,196 @@
+<!--Merah(20240497) - Layan(20240171) - Lana(20240136)-->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tokyo Places</title>
+    <link rel="stylesheet" href="places_stylesheet.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <img src="JapanLogo.png" alt="Tokyo logo" class="icon">
+        <div class="ltext">
+            <h2>東京 Tokyo</h2>
+            <span>CITY GUIDE</span>
+        </div>
+    </div>
+
+    <nav>
+        <ul class="menu">
+            <li><a href="Index.html">Home</a></li>
+            <li><a href="Places.html" class="active">Places</a></li>
+            <li><a href="placedetails.html">Place-details</a></li>
+            <li><a href="Discover.html">Discover</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="dashboard.php">Dashboard</a></li>
+            <li><a href="login.php">Log in</a></li>
+        </ul>
+    </nav>
+</header>
+ 
+<section class="hero">
+    <div >
+        <h1>Explore Places</h1>
+        <p>Find the best spots in Tokyo, carefully curated for your journey.</p>
+    </div>
+</section>
+
+<section class="search">
+    <div class="bar">
+        <input type="text" id="searchInput" placeholder="Search places">
+<select id="sortSelect">
+    <option value="default">Recommened</option> 
+    <option value="name">A-Z</option>
+    <option value="rating">Highest Rated</option> 
+</select>
+    </div>
+
+    <div class="filters">
+    <button class="fbutton active" data-filter="all" >All</button>
+    <button class="fbutton" data-filter="restaurant">Restaurants</button>
+    <button class="fbutton" data-filter="park">Parks</button>
+    <button class="fbutton" data-filter="museum">Museums</button>
+    <button class="fbutton" data-filter="shopping">Shopping</button>
+    </div>
+</section>
+
+<section class="grid">
+    <div class="card" data-category="park" data-name="Shinjuku Gyoen National Garden" data-rating="4.8">
+        <img src="Shinjuku Gyoen National Garden.jpg">
+        <h3>Shinjuku Gyoen National Garden</h3>
+        <p>A spacious, beautifully landscaped garden with multiple cherry blossom varieties, offering a calm and elegant hanami experience.</p>
+    </div>
+
+    <div class="card" data-category="museum" data-name="Ghibli Museum" data-rating="4.8">
+        <img src="Ghibli Museum.jpeg">
+        <h3>Ghibli Museum</h3>
+        <p>A whimsical, nature-inspired museum surrounded by greenery and seasonal blossoms, offering a calm and magical atmosphere.</p>
+    </div>
+
+    <div class="card" data-category="restaurant" data-name="Aoyama Flower Market Tea House" data-rating="4.5">
+        <img src="Aoyama Flower Market Tea House.jpeg">
+        <h3>Aoyama Flower Market Tea House</h3>
+        <p>A serene, greenhouse-style café in Omotesando where tables are surrounded by lush seasonal flowers, creating a peaceful and visually stunning urban escape.</p>
+    </div>
+
+    <div class="card" data-category="park" data-name="Ueno Park" data-rating="4.6">
+        <img src="Ueno Park.jpeg">
+        <h3>Ueno Park</h3>
+        <p>A lively yet scenic park with over 1,000 cherry trees, blending nature with cultural attractions and museums.</p>
+    </div>
+
+    <div class="card" data-category="shopping" data-name="Ginza District" data-rating="4.6">
+        <img src="Ginza District.jpg">
+        <h3>Ginza District</h3>
+        <p>Tokyo's most elegant shopping district, where modern luxury meets seasonal beauty-especially charming during sakura season near nearby parks.</p>
+    </div>
+
+    <a href="placedetails.html#ometesando">
+    <div class="card" data-category="restaurant" data-name="Bills Omotesando" data-rating="4.5">
+          
+        <img src="Bills Omotesando.jpeg">
+        <h3>Bills Omotesando</h3>
+        <p>Famous for its airy, modern interior and “best pancakes in Tokyo,” with large windows letting in natural light—minimalist, chic, and relaxing.</p>
+    </div>
+   </a>
+
+     <div class="card" data-category="park" data-name="Chidorigafuchi Park" data-rating="4.7">
+        <img src="Chidorigafuchi Park.jpeg">
+        <h3>Chidorigafuchi Park</h3>
+        <p>A tranquil walkway along the Imperial Palace moat, famous for its dreamy sakura views and peaceful boat rides under cherry blossoms.</p>
+        
+    </div>
+   
+    <div class="card" data-category="restaurant" data-name="Happo-en Garden Restaurant" data-rating="4.7">
+        <img src="Happo-en Garden Restaurant.jpeg">
+        <h3>Happo-en Garden Restaurant</h3>
+        <p>A serene traditional garden restaurant where you can dine surrounded by seasonal cherry blossoms and koi ponds-perfect for a peaceful sakura experience.</p>
+    </div>
+
+    <a href="placedetails.html#national-museum">
+    <div class="card" data-category="museum" data-name="Tokyo National Museum" data-rating="4.7">
+        <img src="Tokyo National Museum.jpeg">
+        <h3>Tokyo National Museum</h3>
+        <p>Japan's oldest museum, located in Ueno Park, where you can combine art, history, and peaceful sakura walks in one visit.</p>
+    </div>
+    </a>
+
+</section>
+
+<footer class="footer">
+    <p>Your ultimate guide to exploring Tokyo.</p>
+    <a href="contact.html">📩 Contact Us</a>
+    <a href="https://www.instagram.com/explorejpn/">📷 Our Social Media</a>
+    <p>&copy; 2026 Tokyo City Guide</p>
+</footer>
+
+<script>
+    
+    const cards = document.querySelectorAll(".card");
+    const filterButtons = document.querySelectorAll(".fbutton");
+    const searchInput = document.getElementById("searchInput");
+    const sortSelect = document.getElementById("sortSelect");
+
+    var currentFilter = "all";
+    function filterPlaces() {
+        var searchText = searchInput.value.toLowerCase();
+        for (var i = 0; i < cards.length; i++) {
+            var card = cards[i];
+            var category = card.getAttribute("data-category");
+            var name = card.getAttribute("data-name").toLowerCase();
+
+            var matchesFilter = false;
+            if (currentFilter === "all" || category === currentFilter) {
+                matchesFilter = true;
+            }
+            var matchesSearch = false;
+            if (name.indexOf(searchText) !== -1) {
+                matchesSearch = true;
+            }
+            if (matchesFilter && matchesSearch) {
+                card.style.display = "block";
+            } else {
+                card.style.display = "none";
+            }
+        }
+    }
+    for (var i = 0; i < filterButtons.length; i++) {
+        filterButtons[i].onclick = function () {
+            currentFilter = this.getAttribute("data-filter");
+            for (var j = 0; j < filterButtons.length; j++) {
+                filterButtons[j].classList.remove("active");
+            }   
+            this.classList.add("active");
+            filterPlaces();
+        };
+    }
+
+    searchInput.addEventListener("input", filterPlaces);
+    sortSelect.addEventListener("change", () => {
+        const grid = document.querySelector(".grid");
+        const cardsArray = Array.from(cards);
+        let sorted;
+        if (sortSelect.value === "name") {
+            sorted = cardsArray.sort((a, b) =>
+             a.dataset.name.localeCompare(b.dataset.name)
+            );
+        } else if (sortSelect.value === "rating") {
+            sorted = cardsArray.sort((a, b) =>
+             b.dataset.rating - a.dataset.rating
+            );
+        } else {
+            sorted = cardsArray.sort((a, b) =>
+             b.dataset.rating - a.dataset.rating
+            );
+        }
+
+        sorted.forEach(card => grid.appendChild(card));
+    });
+    
+</script>
+</body>
+</html>
+
